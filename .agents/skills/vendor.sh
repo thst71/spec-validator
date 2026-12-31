@@ -5,7 +5,7 @@
 # commit it as one signed commit "chore(agents): vendor agent-skills v<version>".
 #
 # Usage: vendor.sh v<version>
-# Environment: AGENT_SKILLS_URL     the library (default https://github.com/the-finest-info/agent-skills.git)
+# Environment: AGENT_SKILLS_URL     the library (default https://github.com/thst71/agent-skills.git)
 #              AGENT_SKILLS_SIGNERS allowed_signers file (default ~/.agents/allowed_signers)
 set -eu
 
@@ -16,7 +16,7 @@ fail() {
 
 main() {
 	tag=${1:-}
-	url=${AGENT_SKILLS_URL:-https://github.com/the-finest-info/agent-skills.git}
+	url=${AGENT_SKILLS_URL:-https://github.com/thst71/agent-skills.git}
 	signers=${AGENT_SKILLS_SIGNERS:-$HOME/.agents/allowed_signers}
 	case $tag in
 	v[0-9]*.[0-9]*.[0-9]*) ;;

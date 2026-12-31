@@ -39,7 +39,7 @@ $binary = Join-Path $cache 'spec-validator.exe'
 
 if (-not (Test-Path $binary)) {
     $archive = "spec-validator_${version}_windows_$arch.zip"
-    $url = "https://github.com/the-finest-info/spec-validator/releases/download/v$version/$archive"
+    $url = "https://github.com/thst71/spec-validator/releases/download/v$version/$archive"
     $line = $lines | Where-Object { ($_ -split '\s+')[1] -eq $archive }
     if (-not $line) { Write-Error "validate-specs: no checksum for $archive in $lock"; exit 2 }
     $expected = ($line -split '\s+')[0]

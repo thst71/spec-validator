@@ -6,7 +6,7 @@ description: >-
 
 # Skill: Release
 
-A release is a signed, annotated tag `v<semver>` pushed by the user. The pipeline of [release-actions](https://github.com/the-finest-info/release-actions) verifies the signature, runs the quality gate, builds the artifacts, renders the documentation (see [spec-system](../spec-system/SKILL.md), Rendering) and publishes the release. The signature is the user's approval: only the user signs release tags.
+A release is a signed, annotated tag `v<semver>` pushed by the user. The pipeline of [release-actions](https://github.com/thst71/release-actions) verifies the signature, runs the quality gate, builds the artifacts, renders the documentation (see [spec-system](../spec-system/SKILL.md), Rendering) and publishes the release. The signature is the user's approval: only the user signs release tags.
 
 ## Files Modified
 

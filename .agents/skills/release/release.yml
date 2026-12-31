@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: tag
-        uses: the-finest-info/release-actions/verify-release-tag@7e4daefa8a915c28fd06bcd6f6a5bc77b1f27217 # v0.2.0
+        uses: thst71/release-actions/verify-release-tag@297470ea458c0c02ba5e226c9d9cc9d117913c8d # v0.2.2
         with:
           allowed-signers: ${{ secrets.RELEASE_ALLOWED_SIGNERS }}
 
@@ -60,7 +60,7 @@ jobs:
         run: |
           .agents/skills/spec-system/bin/validate-specs -test-report build/bdt/cucumber.json
           .agents/skills/spec-system/bin/validate-specs -trace-report -results build/bdt/cucumber.json
-      - uses: the-finest-info/release-actions/render-docs@7e4daefa8a915c28fd06bcd6f6a5bc77b1f27217 # v0.2.0
+      - uses: thst71/release-actions/render-docs@297470ea458c0c02ba5e226c9d9cc9d117913c8d # v0.2.2
         with:
           version: ${{ needs.verify.outputs.version }}
       - uses: actions/upload-artifact@v7
@@ -81,7 +81,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: artifacts
-      - uses: the-finest-info/release-actions/publish-release@7e4daefa8a915c28fd06bcd6f6a5bc77b1f27217 # v0.2.0
+      - uses: thst71/release-actions/publish-release@297470ea458c0c02ba5e226c9d9cc9d117913c8d # v0.2.2
         with:
           version: ${{ needs.verify.outputs.version }}
           prerelease: ${{ needs.verify.outputs.prerelease }}

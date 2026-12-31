@@ -1,6 +1,6 @@
 # Profile: Go / Task
 
-- Ecosystem: Go 1.23, `go.mod`
+- Ecosystem: Go 1.24 or later, `go.mod`
 - Task runner: [Task](https://taskfile.dev) (`Taskfile.yml`); a `Makefile` with the same target names is an equivalent alternative (`make <task>`)
 - Run a contract task: `task <task>` (e.g. `task check`)
 - Dependency install: `go mod download`; `go mod tidy` after import changes
@@ -19,6 +19,7 @@ tasks:
 ```
 
 - Test durations: `gotestsum` runs `go test` and writes the time of every test to `build/test/junit*.xml`; it is run with `go run` at a pinned version, not added to `go.mod`. `build/` belongs in `.gitignore`.
+- `go.mod` declares at least `go 1.24`: gotestsum v1.13.0 needs it, and `actions/setup-go` sets `GOTOOLCHAIN=local`, so CI runs the version `go.mod` names instead of switching to a newer one.
 
 ## Test Pyramid Tooling
 

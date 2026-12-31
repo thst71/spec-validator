@@ -6,12 +6,12 @@
 # Usage: validate-specs [validator arguments]
 #        validate-specs --update [v<version>]   pin a release (default: the latest release) in the lock
 # Environment: SPEC_VALIDATOR_SIGNERS  allowed_signers file for --update (default ~/.agents/allowed_signers)
-#              SPEC_VALIDATOR_BASE_URL the validator's repository (default https://github.com/the-finest-info/spec-validator)
+#              SPEC_VALIDATOR_BASE_URL the validator's repository (default https://github.com/thst71/spec-validator)
 set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
 lock=$(cd "$here/../../.." && pwd)/spec-validator.lock
-base=${SPEC_VALIDATOR_BASE_URL:-https://github.com/the-finest-info/spec-validator}
+base=${SPEC_VALIDATOR_BASE_URL:-https://github.com/thst71/spec-validator}
 
 fail() {
 	echo "validate-specs: $*" >&2
@@ -122,9 +122,13 @@ if [ ! -x "$binary" ]; then
 		if command -v go >/dev/null 2>&1; then
 			echo "validate-specs: download failed, running from source with go" >&2
 			rm -rf "$work"
-			# The Go module path of the published releases; the repository has moved to
-			# the-finest-info, the module path changes only with a release that declares it.
-			exec go run "github.com/thst71/spec-validator/cmd/spec-validator@v$version" "$@"
+			# The module path the pinned release declares: only 0.3.x was released while the
+			# repository belonged to the-finest-info, and go refuses any other path for it.
+			module=github.com/thst71/spec-validator
+			case $version in
+			0.3.*) module=github.com/the-finest-info/spec-validator ;;
+			esac
+			exec go run "$module/cmd/spec-validator@v$version" "$@"
 		fi
 		fail "cannot download $url"
 	fi

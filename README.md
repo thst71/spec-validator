@@ -1,7 +1,7 @@
 # spec-validator
 
 Validates a modular AsciiDoc specification as described by the `spec-system` skill of
-[agent-skills](https://github.com/the-finest-info/agent-skills): one static binary, no Python or Go needed.
+[agent-skills](https://github.com/thst71/agent-skills): one static binary, no Python or Go needed.
 
 It checks that
 
@@ -34,8 +34,8 @@ In projects using agent-skills, run it through the launcher `.agents/skills/spec
 
 ## Installation
 
-- Download an archive from the [releases](https://github.com/the-finest-info/spec-validator/releases) and check it against `checksums.txt`, or
-- `go install github.com/the-finest-info/spec-validator/cmd/spec-validator@latest`.
+- Download an archive from the [releases](https://github.com/thst71/spec-validator/releases) and check it against `checksums.txt`, or
+- `go install github.com/thst71/spec-validator/cmd/spec-validator@latest`.
 
 macOS and Linux are the targets. Windows binaries are built; Windows is nice to have:
 

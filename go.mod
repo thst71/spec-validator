@@ -1,3 +1,3 @@
-module github.com/the-finest-info/spec-validator
+module github.com/thst71/spec-validator
 
 go 1.24

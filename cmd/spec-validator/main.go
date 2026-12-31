@@ -14,7 +14,7 @@ import (
 	"runtime/debug"
 	"time"
 
-	"github.com/the-finest-info/spec-validator/internal/spec"
+	"github.com/thst71/spec-validator/internal/spec"
 )
 
 // version is set by the release build.
